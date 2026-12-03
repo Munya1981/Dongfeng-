@@ -8,220 +8,186 @@ body{font-family:Arial;text-align:center;padding:0;margin:0;background:#eef1f3}
 .hero{background:#0a2540;color:white;padding:25px 15px 30px}
 .hero img{width:100%;max-width:600px;border-radius:15px;height:220px;object-fit:cover}
 .hero h1{font-size:32px;margin:10px 0 5px}
-button,.btn{display:inline-block;padding:14px 18px;margin:5px;font-size:15px;border-radius:10px;background:#ff7a00;color:white;text-decoration:none;font-weight:bold;border:none;cursor:pointer}
-.btn-blue{background:#0a2540}
-.btn-green{background:#00a651}
-.btn-white{background:white;color:#0a2540}
-.btn-pi{background:#6a1b9a}
-.btn-red{background:#d32f2f}
+button{padding:13px 15px;margin:4px;font-size:14px;border-radius:10px;background:#ff7a00;color:white;font-weight:bold;border:none;cursor:pointer}
+.btn-blue{background:#0a2540}.btn-green{background:#00a651}.btn-white{background:white;color:#0a2540}.btn-pi{background:#6a1b9a}.btn-red{background:#d32f2f}
 .card{background:white;padding:18px;border-radius:15px;margin:15px auto;max-width:560px;text-align:left}
 .product{border:1px solid #eee;padding:12px;border-radius:12px;margin:12px 0;text-align:center}
 .product img{width:100%;height:180px;object-fit:cover;border-radius:10px}
 input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-html{scroll-behavior:smooth}
-.escrow-box{background:#f3e8ff;border:2px solid #6a1b9a;padding:15px;border-radius:12px;margin:10px 0}
-.step{background:#eef1f3;padding:10px;border-radius:10px;margin:8px 0}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0a2540;color:white;padding:14px 20px;border-radius:12px;display:none;z-index:99;max-width:90%}
 </style>
 </head>
 <body>
-
 <div id="toast"></div>
 
 <div class="hero" id="home">
 <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800" alt="Dongfeng Buses">
 <h1>DONGFENG MOTORS</h1>
 <p><b>Global Marketplace - Pay With Pi Only - Protected By Escrow</b></p>
-<p>Buses, Lorries & Parts - Buyers & Sellers link here in the app. No WhatsApp. Worldwide.</p>
-<br>
-<button onclick="go('buy')">BUY NOW - PAY WITH Pi</button>
-<button class="btn-white" onclick="go('sell')">SELL NOW</button>
-<button class="btn-pi" onclick="go('escrow')">🔒 ESCROW PROTECTION</button>
-<button class="btn-green" onclick="go('inbox')">INBOX / MESSAGES</button>
-<br><br>
-<button class="btn-blue" onclick="go('buses')">🚌 Buses</button>
-<button class="btn-blue" onclick="go('lorries')">🚛 Lorries</button>
-<button class="btn-blue" onclick="go('parts')">⚙️ Parts</button>
+<p>Buyers & Sellers link here in the app. No WhatsApp. Worldwide.</p><br>
+<button type="button" data-go="buy">BUY NOW - PAY WITH Pi</button>
+<button type="button" class="btn-white" data-go="sell">SELL NOW</button>
+<button type="button" class="btn-pi" data-go="escrow">🔒 ESCROW PROTECTION</button>
+<button type="button" class="btn-green" data-go="inbox">INBOX / MESSAGES</button><br><br>
+<button type="button" class="btn-blue" data-go="heavy">🚛 Heavy-Duty Trucks</button>
+<button type="button" class="btn-blue" data-go="tipper">🚚 Tipper & Dump Trucks</button>
+<button type="button" class="btn-blue" data-go="cargo">📦 Cargo Trucks</button>
+<button type="button" class="btn-blue" data-go="light">🚐 Light-Duty Trucks</button>
+<button type="button" class="btn-blue" data-go="buses">🚌 Buses & Coaches</button>
+<button type="button" class="btn-blue" data-go="pickups">🛻 Pickups & SUVs</button>
+<button type="button" class="btn-blue" data-go="engines">⚙️ Engines & Spare Parts</button>
 </div>
 
 <div class="card" id="escrow">
 <h2>🔒 Escrow - Safe Pi Payment</h2>
 <p><b>Buyer is safe. Seller is safe. Escrow holds the Pi.</b></p>
-<div class="step"><b>1. Buyer Pays Pi to Escrow</b><br>Buyer sends Pi to Dongfeng Escrow, NOT to seller directly.</div>
-<div class="step"><b>2. Escrow Holds Pi</b><br>Escrow locks the Pi. Seller sees: "Pi Secured".</div>
-<div class="step"><b>3. Seller Delivers</b><br>Seller delivers bus / lorry / part.</div>
-<div class="step"><b>4. Buyer Confirms Delivery</b><br>Buyer taps "I Received It".</div>
-<div class="step"><b>5. Escrow Releases Pi to Seller</b><br>Escrow sends Pi to seller. Deal done.</div>
 <p id="escrowStatus">Status: <b>⏳ No Active Order</b></p>
-<p>❌ If no delivery? Buyer taps <b>Dispute</b> - Escrow keeps Pi, no loss.</p>
-<button class="btn-pi" onclick="go('escrow-pay')">Pay To Escrow</button>
-<button class="btn-green" onclick="confirmDelivery()">Confirm Delivery</button>
-<button class="btn-red" onclick="go('escrow-dispute')">Open Dispute</button>
+<button type="button" class="btn-pi" data-go="escrow-pay">Pay To Escrow</button>
+<button type="button" class="btn-green" id="confirmBtn1">Confirm Delivery</button>
+<button type="button" class="btn-red" data-go="escrow-dispute">Open Dispute</button>
 </div>
 
-<div class="card" id="buses">
-<h2>🚌 Buses - Pay With Pi Only - Escrow Protected</h2>
-<div id="busList"></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600"><h3>Dongfeng C37 Minibus</h3><p>20 Seater<br><b>38,500 Pi</b> - 🔒 Escrow Protected</p><button class="btn-pi" onclick="buyProduct('Dongfeng C37 Minibus',38500)">Buy With Pi - Escrow</button> <button class="btn-green" onclick="go('message')">Message Seller</button></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=600"><h3>Dongfeng EQ6100 Bus</h3><p>50 Seater<br><b>89,000 Pi</b> - 🔒 Escrow Protected</p><button class="btn-pi" onclick="buyProduct('Dongfeng EQ6100 Bus',89000)">Buy With Pi - Escrow</button> <button class="btn-green" onclick="go('message')">Message Seller</button></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1557223562-6c77ef16210f?w=600"><h3>Dongfeng Tianlong Coach</h3><p>Luxury Coach<br><b>145,000 Pi</b> - 🔒 Escrow Protected</p><button class="btn-pi" onclick="buyProduct('Dongfeng Tianlong Coach',145000)">Buy With Pi - Escrow</button> <button class="btn-green" onclick="go('message')">Message Seller</button></div>
-<button class="btn-blue" onclick="go('home')">Back To Home</button>
-</div>
+<div class="card" id="heavy"><h2>🚛 Heavy-Duty Trucks</h2><div id="heavyList"></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600"><h3>Dongfeng Tianlong 460</h3><p><b>98,000 Pi</b> - 🔒 Escrow Protected</p><button type="button" class="btn-pi" data-buy="Dongfeng Tianlong 460|98000">Buy With Pi - Escrow</button> <button type="button" class="btn-green" data-go="message">Message Seller</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=600"><h3>Dongfeng KX 560 Heavy Truck</h3><p><b>125,000 Pi</b> - 🔒 Escrow Protected</p><button type="button" class="btn-pi" data-buy="Dongfeng KX 560 Heavy Truck|125000">Buy With Pi - Escrow</button> <button type="button" class="btn-green" data-go="message">Message Seller</button></div>
+<button type="button" class="btn-blue" data-go="home">Back To Home</button></div>
 
-<div class="card" id="lorries">
-<h2>🚛 Lorries - Pay With Pi Only - Escrow Protected</h2>
-<div id="lorryList"></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=600"><h3>Dongfeng Captain Lorry 3.5T</h3><p><b>29,900 Pi</b> - 🔒 Escrow Protected</p><button class="btn-pi" onclick="buyProduct('Dongfeng Captain Lorry 3.5T',29900)">Buy With Pi - Escrow</button> <button class="btn-green" onclick="go('message')">Message Seller</button></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1586191582056-b7f0a5a0a0a0?w=600"><h3>Dongfeng Tianjin 12T</h3><p><b>58,500 Pi</b> - 🔒 Escrow Protected</p><button class="btn-pi" onclick="buyProduct('Dongfeng Tianjin 12T',58500)">Buy With Pi - Escrow</button> <button class="btn-green" onclick="go('message')">Message Seller</button></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=600"><h3>Dongfeng Tianlong 460</h3><p><b>98,000 Pi</b> - 🔒 Escrow Protected</p><button class="btn-pi" onclick="buyProduct('Dongfeng Tianlong 460',98000)">Buy With Pi - Escrow</button> <button class="btn-green" onclick="go('message')">Message Seller</button></div>
-<button class="btn-blue" onclick="go('home')">Back To Home</button>
-</div>
+<div class="card" id="tipper"><h2>🚚 Tipper & Dump Trucks</h2><div id="tipperList"></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1586191582056-b7f0a5a0a0a0?w=600"><h3>Dongfeng Tianlong Tipper 25T</h3><p><b>89,000 Pi</b> - 🔒 Escrow Protected</p><button type="button" class="btn-pi" data-buy="Dongfeng Tianlong Tipper 25T|89000">Buy With Pi - Escrow</button> <button type="button" class="btn-green" data-go="message">Message Seller</button></div>
+<button type="button" class="btn-blue" data-go="home">Back To Home</button></div>
 
-<div class="card" id="parts">
-<h2>⚙️ Parts - Pay With Pi Only - Escrow Protected</h2>
-<div id="partList"></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=600"><h3>Dongfeng Engine Oil Filter</h3><p><b>45 Pi</b> - 🔒 Escrow Protected</p><button class="btn-pi" onclick="buyProduct('Dongfeng Engine Oil Filter',45)">Buy With Pi - Escrow</button> <button class="btn-green" onclick="go('message')">Message Seller</button></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600"><h3>Dongfeng Brake Pads Set</h3><p><b>120 Pi</b> - 🔒 Escrow Protected</p><button class="btn-pi" onclick="buyProduct('Dongfeng Brake Pads Set',120)">Buy With Pi - Escrow</button> <button class="btn-green" onclick="go('message')">Message Seller</button></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?w=600"><h3>Dongfeng Turbo Charger</h3><p><b>890 Pi</b> - 🔒 Escrow Protected</p><button class="btn-pi" onclick="buyProduct('Dongfeng Turbo Charger',890)">Buy With Pi - Escrow</button> <button class="btn-green" onclick="go('message')">Message Seller</button></div>
-<button class="btn-blue" onclick="go('home')">Back To Home</button>
-</div>
+<div class="card" id="cargo"><h2>📦 Cargo Trucks</h2><div id="cargoList"></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1586191582056-b7f0a5a0a0a0?w=600"><h3>Dongfeng Tianjin Cargo 12T</h3><p><b>58,500 Pi</b> - 🔒 Escrow Protected</p><button type="button" class="btn-pi" data-buy="Dongfeng Tianjin Cargo 12T|58500">Buy With Pi - Escrow</button> <button type="button" class="btn-green" data-go="message">Message Seller</button></div>
+<button type="button" class="btn-blue" data-go="home">Back To Home</button></div>
 
-<div class="card" id="buy">
-<h2>🛒 Buy In-App - Pi To Escrow</h2>
-<p>Your Pi goes to <b>Escrow first</b>. Seller only gets Pi after you confirm delivery.</p>
-<input id="buyName" placeholder="Your Full Name">
-<input id="buyCity" placeholder="Your Country / City">
-<select id="buyCat"><option>Buses</option><option>Lorries</option><option>Parts</option></select>
-<input id="buyItem" placeholder="What do you want to buy? e.g. Dongfeng EQ6100">
-<input id="buyAmount" placeholder="Amount in Pi - e.g. 89000 Pi" type="number">
-<button class="btn-pi" onclick="submitBuy()">Continue To Escrow Payment</button>
-<p id="buyMsg"></p>
-</div>
+<div class="card" id="light"><h2>🚐 Light-Duty Trucks</h2><div id="lightList"></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=600"><h3>Dongfeng Captain Lorry 3.5T</h3><p><b>29,900 Pi</b> - 🔒 Escrow Protected</p><button type="button" class="btn-pi" data-buy="Dongfeng Captain Lorry 3.5T|29900">Buy With Pi - Escrow</button> <button type="button" class="btn-green" data-go="message">Message Seller</button></div>
+<button type="button" class="btn-blue" data-go="home">Back To Home</button></div>
 
-<div class="card" id="escrow-pay">
-<h2>🔒 Step 1 - Pay Pi To Escrow</h2>
-<div class="escrow-box">
-<p><b>Escrow Order: <span id="orderId">DFM-ESC-2026-001</span></b><br>Product: <span id="orderProduct">Dongfeng EQ6100 Bus</span><br>Amount: <b><span id="orderAmount">89,000</span> Pi</b><br>Status: <b id="orderStatus">⏳ Waiting For Buyer Payment</b></p>
-<p>Send Pi to Dongfeng Escrow Wallet. Escrow will hold it.</p>
-<input id="payUser" placeholder="Your Pi Wallet Username">
-<input id="payAmount" placeholder="Amount in Pi" type="number">
-<button class="btn-pi" onclick="payEscrow()">I Have Paid Pi To Escrow</button>
-</div>
-</div>
+<div class="card" id="buses"><h2>🚌 Buses & Coaches</h2><div id="busesList"></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600"><h3>Dongfeng C37 Minibus</h3><p>20 Seater<br><b>38,500 Pi</b> - 🔒 Escrow Protected</p><button type="button" class="btn-pi" data-buy="Dongfeng C37 Minibus|38500">Buy With Pi - Escrow</button> <button type="button" class="btn-green" data-go="message">Message Seller</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=600"><h3>Dongfeng EQ6100 Bus</h3><p>50 Seater<br><b>89,000 Pi</b> - 🔒 Escrow Protected</p><button type="button" class="btn-pi" data-buy="Dongfeng EQ6100 Bus|89000">Buy With Pi - Escrow</button> <button type="button" class="btn-green" data-go="message">Message Seller</button></div>
+<button type="button" class="btn-blue" data-go="home">Back To Home</button></div>
 
-<div class="card" id="escrow-track">
-<h2>📦 Escrow Tracker</h2>
+<div class="card" id="pickups"><h2>🛻 Pickups & SUVs</h2><div id="pickupsList"></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600"><h3>Dongfeng Rich 6 Pickup</h3><p><b>32,000 Pi</b> - 🔒 Escrow Protected</p><button type="button" class="btn-pi" data-buy="Dongfeng Rich 6 Pickup|32000">Buy With Pi - Escrow</button> <button type="button" class="btn-green" data-go="message">Message Seller</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600"><h3>Dongfeng Aeolus AX7 SUV</h3><p><b>28,500 Pi</b> - 🔒 Escrow Protected</p><button type="button" class="btn-pi" data-buy="Dongfeng Aeolus AX7 SUV|28500">Buy With Pi - Escrow</button> <button type="button" class="btn-green" data-go="message">Message Seller</button></div>
+<button type="button" class="btn-blue" data-go="home">Back To Home</button></div>
+
+<div class="card" id="engines"><h2>⚙️ Engines & Spare Parts</h2><div id="enginesList"></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=600"><h3>Dongfeng Cummins Engine</h3><p><b>12,500 Pi</b> - 🔒 Escrow Protected</p><button type="button" class="btn-pi" data-buy="Dongfeng Cummins Engine|12500">Buy With Pi - Escrow</button> <button type="button" class="btn-green" data-go="message">Message Seller</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600"><h3>Dongfeng Brake Pads Set</h3><p><b>120 Pi</b> - 🔒 Escrow Protected</p><button type="button" class="btn-pi" data-buy="Dongfeng Brake Pads Set|120">Buy With Pi - Escrow</button> <button type="button" class="btn-green" data-go="message">Message Seller</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?w=600"><h3>Dongfeng Turbo Charger</h3><p><b>890 Pi</b> - 🔒 Escrow Protected</p><button type="button" class="btn-pi" data-buy="Dongfeng Turbo Charger|890">Buy With Pi - Escrow</button> <button type="button" class="btn-green" data-go="message">Message Seller</button></div>
+<button type="button" class="btn-blue" data-go="home">Back To Home</button></div>
+
+<div class="card" id="buy"><h2>🛒 Buy In-App - Pi To Escrow</h2>
+<input id="buyName" placeholder="Your Full Name"><input id="buyCity" placeholder="Your Country / City">
+<select id="buyCat"><option>Heavy-Duty Trucks</option><option>Tipper and Dump Trucks</option><option>Cargo Trucks</option><option>Light-Duty Trucks</option><option>Buses and Coaches</option><option>Pickups and SUVs</option><option>Engines and Spare Parts</option></select>
+<input id="buyItem" placeholder="What do you want to buy? e.g. Dongfeng EQ6100"><input id="buyAmount" placeholder="Amount in Pi" type="number">
+<button type="button" class="btn-pi" id="submitBuyBtn">Continue To Escrow Payment</button><p id="buyMsg"></p></div>
+
+<div class="card" id="escrow-pay"><h2>🔒 Step 1 - Pay Pi To Escrow</h2>
+<div class="escrow-box"><p><b>Escrow Order: <span id="orderId">DFM-ESC-2026-001</span></b><br>Product: <span id="orderProduct">Dongfeng EQ6100 Bus</span><br>Amount: <b><span id="orderAmount">89,000</span> Pi</b><br>Status: <b id="orderStatus">Waiting For Buyer Payment</b></p>
+<input id="payUser" placeholder="Your Pi Wallet Username"><input id="payAmount" placeholder="Amount in Pi" type="number">
+<button type="button" class="btn-pi" id="payEscrowBtn">I Have Paid Pi To Escrow</button></div></div>
+
+<div class="card" id="escrow-track"><h2>📦 Escrow Tracker</h2>
 <p><b>Order: <span id="trackId">DFM-ESC-2026-001</span> - <span id="trackProduct">Dongfeng EQ6100 Bus</span> - <span id="trackAmount">89,000</span> Pi</b></p>
-<p id="trackSteps">✅ 1. Buyer Paid To Escrow<br>✅ 2. Escrow Holding Pi<br>⏳ 3. Seller Delivering...<br>⬜ 4. Buyer Confirm Delivery<br>⬜ 5. Escrow Release Pi To Seller</p>
-<button class="btn-green" onclick="confirmDelivery()">I Received It - Release Pi</button>
-<button class="btn-red" onclick="go('escrow-dispute')">I Did NOT Receive - Dispute</button>
-</div>
+<p id="trackSteps">1. Buyer Paid<br>2. Escrow Holding Pi<br>3. Seller Delivering<br>4. Buyer Confirm<br>5. Escrow Release</p>
+<button type="button" class="btn-green" id="confirmBtn2">I Received It - Release Pi</button>
+<button type="button" class="btn-red" data-go="escrow-dispute">I Did NOT Receive - Dispute</button></div>
 
-<div class="card" id="escrow-confirm">
-<h2>✅ Confirm Delivery - Release Pi</h2>
-<p>Only tap this if you REALLY received your bus / lorry / part in good condition.</p>
-<button class="btn-green" onclick="confirmDelivery()">YES, I Received It - Release Pi To Seller</button>
-<button class="btn-blue" onclick="go('escrow-track')">Back To Tracker</button>
-</div>
-
-<div class="card" id="escrow-dispute">
-<h2>⚠️ Escrow Dispute</h2>
-<p>Pi is <b>SAFE</b> in Escrow. It will NOT go to seller while dispute is open.</p>
+<div class="card" id="escrow-dispute"><h2>⚠️ Escrow Dispute</h2>
 <select id="disputeReason"><option>Not Delivered</option><option>Wrong Product</option><option>Damaged Product</option><option>Seller Not Responding</option></select>
 <textarea id="disputeText" placeholder="Explain what happened..."></textarea>
-<button class="btn-red" onclick="openDispute()">Open Dispute - Hold Pi In Escrow</button>
-</div>
+<button type="button" class="btn-red" id="disputeBtn">Open Dispute - Hold Pi In Escrow</button></div>
 
-<div class="card" id="sell">
-<h2>💰 Sell In-App - Get Paid In Pi Via Escrow</h2>
-<p>List your Dongfeng. Buyer pays Escrow. You deliver. Buyer confirms. Escrow pays you Pi.</p>
-<input id="sellName" placeholder="Your Full Name">
-<input id="sellCountry" placeholder="Your Country">
-<select id="sellCat"><option>Bus</option><option>Lorry</option><option>Part</option></select>
-<input id="sellItem" placeholder="Vehicle / Part Name">
-<input id="sellPrice" placeholder="Price in Pi - e.g. 38500 Pi" type="number">
-<textarea id="sellDesc" placeholder="Describe your bus / lorry / part..."></textarea>
-<button onclick="submitSell()">List My Dongfeng - Pi Escrow</button>
-<p id="sellMsg"></p>
-</div>
+<div class="card" id="sell"><h2>💰 Sell In-App - Get Paid In Pi Via Escrow</h2>
+<input id="sellName" placeholder="Your Full Name"><input id="sellCountry" placeholder="Your Country">
+<select id="sellCat"><option>Heavy-Duty Trucks</option><option>Tipper and Dump Trucks</option><option>Cargo Trucks</option><option>Light-Duty Trucks</option><option>Buses and Coaches</option><option>Pickups and SUVs</option><option>Engines and Spare Parts</option></select>
+<input id="sellItem" placeholder="Vehicle / Part Name"><input id="sellPrice" placeholder="Price in Pi" type="number">
+<textarea id="sellDesc" placeholder="Describe your truck / bus / part..."></textarea>
+<button type="button" id="sellBtn">List My Dongfeng - Pi Escrow</button><p id="sellMsg"></p></div>
 
-<div class="card" id="message">
-<h2>💬 Message Seller - In-App</h2>
-<input id="msgName" placeholder="Your Name">
-<textarea id="msgText" placeholder="Type message to seller... e.g. Is Escrow available for this bus?"></textarea>
-<button class="btn-green" onclick="sendMessage()">Send Message In-App</button>
-</div>
+<div class="card" id="message"><h2>💬 Message Seller - In-App</h2>
+<input id="msgName" placeholder="Your Name"><textarea id="msgText" placeholder="Type message to seller..."></textarea>
+<button type="button" class="btn-green" id="sendMsgBtn">Send Message In-App</button></div>
 
-<div class="card" id="inbox">
-<h2>📩 Inbox - Buyer & Seller Chat + Escrow</h2>
-<div id="inboxList"><p><b>Escrow System:</b> 89,000 Pi LOCKED for Dongfeng EQ6100 Bus</p><p><b>Seller:</b> I have shipped your bus. Tracking: DFM-ESC-2026-001</p><p><b>You:</b> Thank you. I will confirm when it arrives.</p></div>
+<div class="card" id="inbox"><h2>📩 Inbox - Buyer & Seller Chat + Escrow</h2>
+<div id="inboxList"><p><b>Escrow System:</b> 89,000 Pi LOCKED for Dongfeng EQ6100 Bus</p><p><b>Seller:</b> I have shipped your bus. Tracking: DFM-ESC-2026-001</p></div>
 <textarea id="inboxReply" placeholder="Reply here..."></textarea>
-<button class="btn-green" onclick="sendReply()">Send Reply</button>
-<button class="btn-pi" onclick="go('escrow-track')">Check Escrow Status</button>
-<button class="btn-blue" onclick="go('home')">Back To Home</button>
-</div>
+<button type="button" class="btn-green" id="replyBtn">Send Reply</button>
+<button type="button" class="btn-pi" data-go="escrow-track">Check Escrow Status</button>
+<button type="button" class="btn-blue" data-go="home">Back To Home</button></div>
 
-<div class="card" style="text-align:center"><p><b>DONGFENG MOTORS - Global - Pay With Pi Only - Escrow Protected</b><br>Buses | Lorries | Parts<br>No USD | No WhatsApp</p><button onclick="go('home')">Back To Top</button></div>
+<div class="card" style="text-align:center"><p><b>DONGFENG MOTORS - Global - Pay With Pi Only - Escrow Protected</b><br>Heavy-Duty | Tipper & Dump | Cargo | Light-Duty | Buses & Coaches | Pickups & SUVs | Engines & Parts</p><button type="button" class="btn-blue" data-go="home">Back To Top</button></div>
 
 <script>
-let order={id:'DFM-ESC-2026-001',product:'Dongfeng EQ6100 Bus',amount:89000,status:'Waiting'};
-function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
-function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000);}
+var order={id:'DFM-ESC-2026-001',product:'Dongfeng EQ6100 Bus',amount:89000,status:'Waiting For Buyer Payment'};
+function showToast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none';},3000);}
+function goTo(id){var el=document.getElementById(id); if(el){el.scrollIntoView({behavior:'smooth'});} else {showToast('Section not found: '+id);} }
 function updateOrder(){
- document.getElementById('orderId').innerText=order.id;
- document.getElementById('orderProduct').innerText=order.product;
- document.getElementById('orderAmount').innerText=order.amount.toLocaleString();
- document.getElementById('orderStatus').innerText=order.status;
- document.getElementById('trackId').innerText=order.id;
- document.getElementById('trackProduct').innerText=order.product;
- document.getElementById('trackAmount').innerText=order.amount.toLocaleString();
+ document.getElementById('orderId').textContent=order.id;
+ document.getElementById('orderProduct').textContent=order.product;
+ document.getElementById('orderAmount').textContent=order.amount.toLocaleString();
+ document.getElementById('orderStatus').textContent=order.status;
+ document.getElementById('trackId').textContent=order.id;
+ document.getElementById('trackProduct').textContent=order.product;
+ document.getElementById('trackAmount').textContent=order.amount.toLocaleString();
  document.getElementById('escrowStatus').innerHTML='Status: <b>'+order.status+'</b> - '+order.product+' - '+order.amount.toLocaleString()+' Pi';
 }
-function buyProduct(name,price){
- order={id:'DFM-ESC-'+Date.now().toString().slice(-6),product:name,amount:price,status:'⏳ Waiting For Buyer Payment'};
- updateOrder(); toast('Order created: '+name+' - '+price+' Pi'); go('escrow-pay');
-}
-function submitBuy(){
- let item=document.getElementById('buyItem').value; let amt=parseInt(document.getElementById('buyAmount').value);
- if(!item||!amt){toast('Please fill product and amount');return;}
- order={id:'DFM-ESC-'+Date.now().toString().slice(-6),product:item,amount:amt,status:'⏳ Waiting For Buyer Payment'};
- updateOrder(); document.getElementById('buyMsg').innerHTML='<b>✅ Order Saved!</b> '+item+' - '+amt+' Pi - Go to Escrow to pay.'; toast('Order saved! Now Pay to Escrow'); go('escrow-pay');
-}
-function payEscrow(){
- let u=document.getElementById('payUser').value;
- if(!u){toast('Enter your Pi Username');return;}
- order.status='✅ Pi Secured In Escrow - Seller Must Deliver'; updateOrder();
- toast('✅ Pi Secured! Seller notified'); go('escrow-track');
+function doBuy(name,price){
+ order={id:'DFM-ESC-'+Date.now().toString().slice(-6),product:name,amount:parseInt(price),status:'Waiting For Buyer Payment'};
+ updateOrder(); showToast('Order created: '+name+' - '+price+' Pi'); goTo('escrow-pay');
 }
 function confirmDelivery(){
- if(order.status.includes('Released')){toast('Already released');return;}
- order.status='🎉 Pi Released to Seller - Deal Complete'; updateOrder();
+ order.status='Pi Released to Seller - Deal Complete'; updateOrder();
  document.getElementById('trackSteps').innerHTML='✅ 1. Buyer Paid<br>✅ 2. Escrow Holding Pi<br>✅ 3. Seller Delivered<br>✅ 4. Buyer Confirmed<br>✅ 5. Escrow Released Pi To Seller';
- toast('🎉 Pi Released to Seller!'); go('escrow-track');
+ showToast('Pi Released to Seller!'); goTo('escrow-track');
 }
-function openDispute(){
- let r=document.getElementById('disputeReason').value;
- order.status='🔒 Dispute Opened ('+r+') - Pi Held In Escrow'; updateOrder(); toast('Dispute Opened - Pi Held Safely'); go('inbox');
-}
-function submitSell(){
- let item=document.getElementById('sellItem').value; let price=document.getElementById('sellPrice').value; let cat=document.getElementById('sellCat').value;
- if(!item||!price){toast('Fill name and price');return;}
- let html='<div class="product"><h3>'+item+'</h3><p><b>'+price+' Pi</b> - 🔒 Escrow Protected - NEW LISTING</p><button class="btn-pi" onclick="buyProduct(\''+item.replace(/'/g,'')+'\','+price+')">Buy With Pi - Escrow</button></div>';
- if(cat=='Bus') document.getElementById('busList').innerHTML+=html;
- if(cat=='Lorry') document.getElementById('lorryList').innerHTML+=html;
- if(cat=='Part') document.getElementById('partList').innerHTML+=html;
- document.getElementById('sellMsg').innerHTML='<b>✅ Listed!</b> '+item+' - '+price+' Pi'; toast('✅ Your Dongfeng is Listed!'); go(cat=='Bus'?'buses':cat=='Lorry'?'lorries':'parts');
-}
-function sendMessage(){
- let n=document.getElementById('msgName').value||'You'; let t=document.getElementById('msgText').value;
- if(!t){toast('Type a message first');return;}
- document.getElementById('inboxList').innerHTML+='<p><b>'+n+':</b> '+t+'</p>'; document.getElementById('msgText').value=''; toast('Message Sent In-App'); go('inbox');
-}
-function sendReply(){
- let t=document.getElementById('inboxReply').value; if(!t){toast('Type reply');return;}
- document.getElementById('inboxList').innerHTML+='<p><b>You:</b> '+t+'</p>'; document.getElementById('inboxReply').value=''; toast('Reply Sent');
-}
+// ONE listener for ALL buttons - this is what makes them work
+document.addEventListener('click', function(e){
+ var b = e.target.closest('button');
+ if(!b) return;
+ if(b.hasAttribute('data-go')){ goTo(b.getAttribute('data-go')); return; }
+ if(b.hasAttribute('data-buy')){ var parts=b.getAttribute('data-buy').split('|'); doBuy(parts[0],parts[1]); return; }
+});
+document.getElementById('submitBuyBtn').addEventListener('click', function(){
+ var item=document.getElementById('buyItem').value; var amt=parseInt(document.getElementById('buyAmount').value);
+ if(!item||!amt){showToast('Please fill product and amount');return;}
+ order={id:'DFM-ESC-'+Date.now().toString().slice(-6),product:item,amount:amt,status:'Waiting For Buyer Payment'};
+ updateOrder(); document.getElementById('buyMsg').innerHTML='<b>✅ Order Saved!</b> '+item+' - '+amt+' Pi'; showToast('Order saved! Now Pay to Escrow'); goTo('escrow-pay');
+});
+document.getElementById('payEscrowBtn').addEventListener('click', function(){
+ var u=document.getElementById('payUser').value; if(!u){showToast('Enter your Pi Username');return;}
+ order.status='Pi Secured In Escrow - Seller Must Deliver'; updateOrder(); showToast('Pi Secured! Seller notified'); goTo('escrow-track');
+});
+document.getElementById('confirmBtn1').addEventListener('click', confirmDelivery);
+document.getElementById('confirmBtn2').addEventListener('click', confirmDelivery);
+document.getElementById('disputeBtn').addEventListener('click', function(){
+ var r=document.getElementById('disputeReason').value;
+ order.status='Dispute Opened ('+r+') - Pi Held In Escrow'; updateOrder(); showToast('Dispute Opened - Pi Held Safely'); goTo('inbox');
+});
+document.getElementById('sellBtn').addEventListener('click', function(){
+ var item=document.getElementById('sellItem').value; var price=document.getElementById('sellPrice').value; var cat=document.getElementById('sellCat').value;
+ if(!item||!price){showToast('Fill name and price');return;}
+ var map={'Heavy-Duty Trucks':'heavyList','Tipper and Dump Trucks':'tipperList','Cargo Trucks':'cargoList','Light-Duty Trucks':'lightList','Buses and Coaches':'busesList','Pickups and SUVs':'pickupsList','Engines and Spare Parts':'enginesList'};
+ var goMap={'Heavy-Duty Trucks':'heavy','Tipper and Dump Trucks':'tipper','Cargo Trucks':'cargo','Light-Duty Trucks':'light','Buses and Coaches':'buses','Pickups and SUVs':'pickups','Engines and Spare Parts':'engines'};
+ var div=document.createElement('div'); div.className='product'; div.innerHTML='<h3>'+item+'</h3><p><b>'+price+' Pi</b> - Escrow Protected - NEW LISTING</p><button type="button" class="btn-pi" data-buy="'+item.replace(/\|/g,'')+'|'+price+'">Buy With Pi - Escrow</button>';
+ document.getElementById(map[cat]).appendChild(div);
+ document.getElementById('sellMsg').innerHTML='<b>✅ Listed!</b> '+item+' - '+price+' Pi in '+cat; showToast('Your Dongfeng is Listed!'); goTo(goMap[cat]);
+});
+document.getElementById('sendMsgBtn').addEventListener('click', function(){
+ var n=document.getElementById('msgName').value||'You'; var t=document.getElementById('msgText').value;
+ if(!t){showToast('Type a message first');return;}
+ var p=document.createElement('p'); p.innerHTML='<b>'+n+':</b> '+t; document.getElementById('inboxList').appendChild(p); document.getElementById('msgText').value=''; showToast('Message Sent In-App'); goTo('inbox');
+});
+document.getElementById('replyBtn').addEventListener('click', function(){
+ var t=document.getElementById('inboxReply').value; if(!t){showToast('Type reply');return;}
+ var p=document.createElement('p'); p.innerHTML='<b>You:</b> '+t; document.getElementById('inboxList').appendChild(p); document.getElementById('inboxReply').value=''; showToast('Reply Sent');
+});
 updateOrder();
+showToast('Dongfeng Motors Loaded - Buttons Ready');
 </script>
 </body>
 </html>
